@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b16">
+  <title>Interactive Resume | Omar Jafarli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/site.js" defer></script>
+  <script type="module" src="js/reviews.js"></script>
+  <script src="js/resume-data.js" defer></script>
+  <script src="js/resume-render.js" defer></script>
+  <script src="js/game/data.js" defer></script>
+  <script src="js/game/game.js" defer></script>
+</head>
+<body class="resume-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Omar Jafarli, home"><span class="wordmark-mark">OJ</span><span>Omar Jafarli</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html" aria-current="page">Interactive resume <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="github-link" href="https://github.com/1riggy/Project-4" target="_blank" rel="noreferrer" aria-label="Open Omar Jafarli's GitHub repository in a new tab">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.31 3.17 1.68.1-.72.4-1.21.72-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.15 3.04-1.15.61 1.55.23 2.69.12 2.98.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.5.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+    </a>
+  </header>
+  <main id="main-content" class="page-shell inner-page resume-shell">
+    <section class="page-intro resume-intro" aria-labelledby="page-title">
+      <p class="eyebrow">INTERACTIVE RESUME / STEP IT + ADA</p>
+      <h1 id="page-title">The learning<br><span>path.</span></h1>
+      <p class="intro-deck">Walk through Step IT Academy and ADA University to explore my courses and projects.</p>
+    </section>
+    <section class="game-section" aria-labelledby="game-heading" id="game-section">
+      <div class="game-heading-row">
+        <div><h2 id="game-heading">Explore both buildings.</h2><p class="game-section-intro">Explore my courses and projects at Step IT Academy and ADA University.</p></div>
+      </div>
+      <div class="pixel-game-shell">
+        <div class="pixel-game-hud">
+          <div class="life-display" id="life-display" role="status" aria-label="3 lives">♥ ♥ ♥</div>
+          <p class="world-status" id="world-status" aria-live="polite">Start the walk when you are ready.</p>
+          <p class="item-counter" id="item-counter">Resume items: 0 / 33</p>
+        </div>
+        <div class="pixel-game-stage">
+          <canvas id="world-canvas" width="1100" height="570" tabindex="0" aria-label="Side-scrolling game. Move with left and right arrows or A and D. Jump with up or W. At stairs choose a floor with W/S or the arrow keys. Attack with Space or click. Press E near building doors or puzzle stations. Press Escape to pause."></canvas>
+          <nav class="building-floor-menu" id="building-floor-menu" aria-label="Building floors" hidden>
+            <button class="floor-menu-toggle" id="floor-menu-toggle" type="button" aria-expanded="false" aria-controls="floor-menu-list">Floors</button>
+            <ol class="floor-menu-list" id="floor-menu-list"></ol>
+          </nav>
+          <div class="world-interact-prompt" id="interact-prompt" hidden></div>
+          <div class="stair-choice" id="stair-choice" aria-label="Choose a floor" hidden>
+            <span>STAIRS</span>
+            <button class="button button-outline" id="stair-up" type="button">Up</button>
+            <button class="button button-outline" id="stair-down" type="button">Down</button>
+          </div>
+          <div class="game-overlay" id="start-screen" role="dialog" aria-labelledby="start-title">
+            <div class="game-menu-card">
+              <p class="game-pixel-label">STEP IT ACADEMY / ADA UNIVERSITY</p>
+              <h3 id="start-title">Ready to explore?</h3>
+              <p>Pass the enemies, explore six Step IT floors, then solve four project builds at ADA University.</p>
+              <div class="game-menu-actions"><button class="button button-primary" id="start-game" type="button">Start walking</button><button class="button button-outline" id="skip-from-start" type="button">Skip the game</button></div>
+            </div>
+          </div>
+          <div class="game-overlay" id="pause-screen" role="dialog" aria-labelledby="pause-title" hidden>
+            <div class="game-menu-card">
+              <p class="game-pixel-label">PAUSED</p>
+              <h3 id="pause-title">Take a break.</h3>
+              <div class="game-menu-actions"><button class="button button-primary" id="resume-game" type="button">Resume</button><button class="button button-outline" id="restart-paused" type="button">Restart</button><button class="button button-outline" id="skip-paused" type="button">Skip the game</button></div>
+            </div>
+          </div>
+          <div class="game-overlay" id="game-over-screen" role="dialog" aria-labelledby="game-over-title" hidden>
+            <div class="game-menu-card">
+              <p class="game-pixel-label">TRY AGAIN</p>
+              <h3 id="game-over-title">Out of lives.</h3>
+              <p>Restart the walk or skip to the text resume.</p>
+              <div class="game-menu-actions"><button class="button button-primary" id="restart-game-over" type="button">Restart</button><button class="button button-outline" id="skip-game-over" type="button">Skip the game</button></div>
+            </div>
+          </div>
+          <section class="programming-quiz" id="programming-quiz" role="dialog" aria-labelledby="quiz-title" hidden>
+            <p class="game-pixel-label" id="quiz-progress">PROGRAMMING / QUESTION 1 OF 3</p>
+            <h3 id="quiz-title">Programming floor</h3>
+            <p class="quiz-question" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+            <button class="button button-primary quiz-next" id="quiz-next" type="button" hidden>Next question</button>
+          </section>
+        </div>
+        <div class="game-touch-controls" aria-label="Touch game controls">
+          <div class="touch-direction-pad">
+            <button type="button" data-game-action="left" aria-label="Move left">←</button>
+            <button type="button" data-game-action="right" aria-label="Move right">→</button>
+            <button type="button" data-game-action="jump" aria-label="Jump">↑</button>
+          </div>
+          <div class="touch-action-pad">
+            <button type="button" data-game-action="interact" aria-label="Use a door, stairs, or puzzle station">Use</button>
+            <button type="button" data-game-action="attack" aria-label="Attack with sword">Sword</button>
+          </div>
+        </div>
+        <p class="game-instructions">Move: ← → or A / D <span aria-hidden="true">·</span> Jump: ↑ or W <span aria-hidden="true">·</span> Stairs: W / S or ↑ / ↓ <span aria-hidden="true">·</span> Sword: Space or click <span aria-hidden="true">·</span> Use doors and stations: E <span aria-hidden="true">·</span> Pause: Esc</p>
+      </div>
+    </section>
+    <section class="resume-unlocks section-block" aria-labelledby="unlock-heading">
+      <div class="section-intro">
+        <h2 id="unlock-heading">Resume details</h2>
+        <p>Course and project details appear here as I collect markers in the game.</p>
+      </div>
+      <div class="unlock-grid" id="resume-zones" aria-live="polite">
+        <p class="resume-loading">Resume details will appear here as you collect markers.</p>
+      </div>
+    </section>
+    <section class="full-resume section-block" id="full-resume" aria-labelledby="full-resume-title" hidden>
+      <div class="section-intro">
+        <h2 id="full-resume-title">Everything collected.</h2>
+        <p>These are the course and project details collected during the walk.</p>
+      </div>
+      <div id="full-resume-content"></div>
+    </section>
+    <section class="feedback-section" aria-labelledby="feedback-heading">
+      <div class="feedback-heading"><div><h2 id="feedback-heading">Reviews</h2></div><p>Your review will be shown after I approve it.</p></div>
+      <div class="feedback-layout">
+        <form class="feedback-form" id="feedback-form" novalidate>
+          <label for="review-name">Name</label>
+          <input id="review-name" name="name" type="text" minlength="2" maxlength="40" autocomplete="name" aria-describedby="review-name-error" aria-invalid="false" required>
+          <p class="field-error" id="review-name-error" aria-live="polite"></p>
+          <label for="review-rating">Rating</label>
+          <select id="review-rating" name="rating" aria-describedby="review-rating-error" aria-invalid="false" required><option value="">Choose 1–5 stars</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select>
+          <p class="field-error" id="review-rating-error" aria-live="polite"></p>
+          <label for="review-comment">Comment</label>
+          <textarea id="review-comment" name="comment" rows="4" minlength="5" maxlength="500" aria-describedby="review-comment-error" aria-invalid="false" required></textarea>
+          <p class="field-error" id="review-comment-error" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Send feedback</button>
+          <p class="feedback-required-error" id="feedback-required-error" aria-live="polite" hidden></p>
+          <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
+        </form>
+        <div class="approved-reviews" aria-labelledby="approved-reviews-heading">
+          <h3 id="approved-reviews-heading">Approved reviews</h3>
+          <div id="approved-reviews" aria-live="polite"><p class="reviews-empty">Approved reviews will appear here.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-name" href="index.html">Omar Jafarli</a><span>SITE 1101 <span aria-hidden="true">·</span> ADA University</span><a href="https://github.com/1riggy/Project-4" target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
