@@ -1,6 +1,8 @@
 # Omar Jafarli Portfolio
 
-A responsive portfolio for SITE 1101, built with plain HTML, CSS, and JavaScript. It includes Home, About, Projects, and an interactive resume game.
+ADA University, SITE 1101, Project 4.
+
+A responsive portfolio built with plain HTML, CSS, and JavaScript. It includes Home, About, Projects, and an interactive resume game.
 
 ## Project structure
 
