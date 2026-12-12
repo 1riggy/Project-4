@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reviews/{reviewId} {
+      function validReview() {
+        let review = request.resource.data;
+        return review.keys().hasAll(['name', 'rating', 'comment', 'approved', 'createdAt'])
+          && review.keys().hasOnly(['name', 'rating', 'comment', 'approved', 'createdAt'])
+          && review.name is string
+          && review.name.size() >= 2
+          && review.name.size() <= 40
+          && review.name.matches('(?s).*\\S.*')
+          && review.rating is int
+          && review.rating >= 1
+          && review.rating <= 5
+          && review.comment is string
+          && review.comment.size() >= 5
+          && review.comment.size() <= 500
+          && review.comment.matches('(?s).*\\S.*')
+          && review.approved == false
+          && review.createdAt is timestamp
+          && review.createdAt == request.time;
+      }
+
+      allow create: if validReview();
+      allow read: if resource.data.approved == true;
+      allow update, delete: if false;
+    }
+  }
+}
